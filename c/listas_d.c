@@ -4,6 +4,7 @@
  */
 #include <stdio.h>
 #include <stdlib.h>
+#include <sys/types.h>
 
 struct node {
   int value;
@@ -26,28 +27,29 @@ int getOptimized(int index, struct list *l);
 
 int removeLast(struct list *l);
 int removeFirst(struct list *l);
-int remove(int index, struct list *l);
+int removeNode(int index, struct list *l);
 
 int clear(struct list *l);
 int clearWithRemove(struct list *l);
 
 int reverse(struct list *l);
 
-int main(){}
+int main() {}
 
-int insert(int value, struct list *l){
+int insert(int value, struct list *l) {
   struct node *n = malloc(sizeof(struct node));
 
-  if(l == NULL || n == NULL) return -1;
+  if (l == NULL || n == NULL)
+    return -1;
 
   n->value = value;
-  n->next =  NULL;
+  n->next = NULL;
   n->before = NULL;
 
-  if(l->start == NULL){
+  if (l->start == NULL) {
     l->start = n;
     l->end = n;
-  }else{
+  } else {
     l->end->next = n;
     n->before = l->end;
     l->end = n;
@@ -58,19 +60,20 @@ int insert(int value, struct list *l){
   return 1;
 }
 
-int insertBegin(int value, struct list *l){
+int insertBegin(int value, struct list *l) {
   struct node *n = malloc(sizeof(struct node));
 
-  if(l == NULL || n == NULL) return -1;
+  if (l == NULL || n == NULL)
+    return -1;
 
   n->value = value;
   n->next = NULL;
   n->before = NULL;
 
-  if(l->start == NULL){
+  if (l->start == NULL) {
     l->start = n;
     l->end = n;
-  }else{
+  } else {
     l->start->before = n;
     n->next = l->start;
     l->start = n;
@@ -81,14 +84,15 @@ int insertBegin(int value, struct list *l){
   return 1;
 }
 
-int getValue(int index, struct list *l){
-  if(l == NULL || l->start == NULL) return -1;
+int getValue(int index, struct list *l) {
+  if (l == NULL || l->start == NULL)
+    return -1;
 
   struct node *curr = l->start;
   int count = 0;
 
-  while(curr != NULL){
-    if(count == index)
+  while (curr != NULL) {
+    if (count == index)
       return curr->value;
     count++;
     curr = curr->next;
@@ -97,64 +101,65 @@ int getValue(int index, struct list *l){
   return -1;
 }
 
-int getIndex(int value, struct list *l){
-  if(l == NULL || l->start == NULL) return -1;
+int getIndex(int value, struct list *l) {
+  if (l == NULL || l->start == NULL)
+    return -1;
 
   struct node *curr = l->start;
   int count = 0;
 
-  while(curr != NULL){
-    if(curr->value == value)
+  while (curr != NULL) {
+    if (curr->value == value)
       return count;
     count++;
     curr = curr->next;
   }
 
   return -1;
-
 }
 
-int getOptimized(int index, struct list *l){
-  if(l == NULL || l->start == NULL || index >= l->size || index < 0)
-     return -1;
+int getOptimized(int index, struct list *l) {
+  if (l == NULL || l->start == NULL || index >= l->size || index < 0)
+    return -1;
 
   struct node *curr = l->start;
   int count = 0;
-  int middle = l->size/2;
+  int middle = l->size / 2;
 
-   if(index > middle){
-     curr = l->end;
-     count = l->size -1;
+  if (index > middle) {
+    curr = l->end;
+    count = l->size - 1;
 
-     while (curr != NULL){
-       if(index == count)
-         return curr->value;
-       count--;
-       curr = curr->before;
-     }
-   }else{
-     while(curr != NULL){
-       if(index == count)
-         return curr->value;
-       count++;
-       curr = curr->next;
-     }
-   }
+    while (curr != NULL) {
+      if (index == count)
+        return curr->value;
+      count--;
+      curr = curr->before;
+    }
+  } else {
+    while (curr != NULL) {
+      if (index == count)
+        return curr->value;
+      count++;
+      curr = curr->next;
+    }
+  }
 
-   return -1;
- }
+  return -1;
+}
 
-int remove(int index, struct list *l){
-  if(l == NULL || l->start == NULL || index >= l->size || index < 0) return -1;
+int removeNode(int index, struct list *l) {
+  if (l == NULL || l->start == NULL || index >= l->size || index < 0)
+    return -1;
 
   struct node *curr = l->start;
   int count = 0;
 
-  if(index == 0){
-    if(l->size == 1){
+  if (index == 0) {
+    if (l->size == 1) {
       l->start = NULL;
       l->end = NULL;
-    }else{
+    } else {
       l->start = curr->next;
       l->start->before = NULL;
     }
@@ -165,13 +170,13 @@ int remove(int index, struct list *l){
     return 1;
   }
 
-  if(index == (l->size - 1)){
+  if (index == (l->size - 1)) {
     struct node *end = l->end;
 
-    if(l->size == 1){
+    if (l->size == 1) {
       l->start = NULL;
       l->end = NULL;
-    }else{
+    } else {
       l->end = end->before;
       l->end->next = NULL;
     }
@@ -182,9 +187,9 @@ int remove(int index, struct list *l){
     return 1;
   }
 
-  while(curr != NULL){
+  while (curr != NULL) {
 
-    if(count == index){
+    if (count == index) {
       struct node *r = curr->before;
       curr->before->next = curr->next;
       curr->next->before = curr->before;
@@ -200,15 +205,16 @@ int remove(int index, struct list *l){
   return -1;
 }
 
-int removeFirst(struct list *l){
-  if(l == NULL || l->start == NULL) return -1;
+int removeFirst(struct list *l) {
+  if (l == NULL || l->start == NULL)
+    return -1;
 
   struct node *start = l->start;
 
-  if(start->next == NULL){
+  if (start->next == NULL) {
     l->start = NULL;
     l->end = NULL;
-  }else{
+  } else {
     l->start = start->next;
     l->start->before = NULL;
   }
@@ -220,15 +226,16 @@ int removeFirst(struct list *l){
   return 1;
 }
 
-int removeLast(struct list *l){
-  if(l == NULL || l->start == NULL) return -1;
+int removeLast(struct list *l) {
+  if (l == NULL || l->start == NULL)
+    return -1;
 
   struct node *end = l->end;
 
-  if(end->before == NULL){
+  if (end->before == NULL) {
     l->start = NULL;
     l->end = NULL;
-  }else{
+  } else {
     l->end = end->before;
     l->end->next = NULL;
   }
@@ -240,16 +247,43 @@ int removeLast(struct list *l){
   return 1;
 }
 
-int clearWithRemove(struct list *l){
+int clearWithRemove(struct list *l) {
   int len;
 
-  if(l == NULL || l->start == NULL) return 1;
+  if (l == NULL || l->start == NULL)
+    return 1;
 
   len = l->size;
 
-  for(int i = 0; i < len; i++){
-    remove(0, l);
+  for (int i = 0; i < len; i++) {
+    removeNode(0, l);
   }
 
   return 1;
 }
+
+int clear(struct list *l) {
+  if (l == NULL)
+    return -1;
+  if (l->start == NULL)
+    return 1;
+
+  struct node *curr = l->start;
+
+  while (curr != NULL) {
+    struct node *start = curr;
+
+    curr = curr->next;
+
+    free(start);
+
+    l->size--;
+  }
+
+  l->start = NULL;
+  l->end = NULL;
+
+  return 1;
+}
+
+int reverse(struct list *l) {}
