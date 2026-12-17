@@ -2,6 +2,7 @@
 /*
  * Listas duplamente encadeada e nao oredenqda
  */
+
 #include <stdio.h>
 #include <stdlib.h>
 #include <sys/types.h>
@@ -286,4 +287,32 @@ int clear(struct list *l) {
   return 1;
 }
 
-int reverse(struct list *l) {}
+int reverse(struct list *l) {
+  if (l == NULL)
+    return -1;
+  if (l->start == NULL || l->size == 1)
+    return 1; // o inverso de uma lista vazia ou de apenas um elemeto sao elas
+              // mesma
+
+  struct node *old_start = l->start;
+  struct node *curr = l->start;
+  struct node *next = NULL;
+  struct node *before = NULL;
+
+  while (curr != NULL) {
+    next = curr->next;
+    before = curr->before;
+
+    curr->before = next;
+    curr->next = before;
+
+    if(next == NULL){
+      l->start = curr;
+      l->end = old_start;
+    }
+
+    curr = next;
+  }
+
+  return 0;
+}
